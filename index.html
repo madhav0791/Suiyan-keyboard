@@ -3,129 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUIYAN KEYBOARD // DOWNLOAD</title>
+<title>HACKER PANEL // SuiYan Keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  :root { --g:#00ff41; --g2:#00b82e; --c:#00e5ff; --bg:#000; --dim:#0b3d17; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; background:var(--bg); }
-  body { color:var(--g); font-family: "Courier New", ui-monospace, Menlo, monospace; line-height:1.55; min-height:100vh; position:relative; overflow-x:hidden; }
-  #rain { position:fixed; inset:0; z-index:0; opacity:.28; }
-  body::after { content:""; position:fixed; inset:0; z-index:3; pointer-events:none;
-    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.22) 3px); }
-  .wrap { position:relative; z-index:2; max-width:600px; margin:0 auto; padding:26px 16px 50px; }
-  .term { border:1px solid var(--g2); background:rgba(0,10,2,.88); border-radius:6px; margin-bottom:16px; box-shadow:0 0 18px rgba(0,255,65,.18); }
-  .bar { display:flex; align-items:center; gap:6px; padding:7px 10px; border-bottom:1px solid var(--dim); font-size:12px; color:var(--g2); }
-  .dot { width:9px; height:9px; border-radius:50%; background:var(--g2); opacity:.7; }
-  .bar span.t { margin-left:6px; }
-  .body { padding:14px 14px 16px; font-size:14px; }
-  h1 { margin:0; font-size:30px; letter-spacing:3px; color:var(--g); text-shadow:0 0 8px var(--g); position:relative; display:inline-block; }
-  h1::before, h1::after { content:attr(data-t); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
-  h1::before { color:var(--c); transform:translate(2px,0); clip-path:inset(0 0 60% 0); animation:gl 2.6s infinite steps(1); }
-  h1::after  { color:#ff2a6d; transform:translate(-2px,0); clip-path:inset(55% 0 0 0); animation:gl 3.1s infinite steps(1) reverse; }
-  @keyframes gl { 0%,86%,100%{opacity:0} 88%{opacity:.9} 92%{opacity:0} 95%{opacity:.8} }
-  .p::before { content:"root@suiyan:~# "; color:var(--c); }
-  .cur::after { content:"█"; animation:bl 1s steps(1) infinite; margin-left:2px; }
-  @keyframes bl { 50%{opacity:0} }
-  .btn { display:block; text-align:center; text-decoration:none; color:#001a06; background:var(--g); font-weight:700; font-size:17px; letter-spacing:1px; padding:15px 10px; border-radius:4px; box-shadow:0 0 14px var(--g); transition:.15s; }
-  .btn:hover, .btn:active { background:#000; color:var(--g); outline:1px solid var(--g); box-shadow:0 0 24px var(--g); }
-  .meta { text-align:center; color:var(--g2); font-size:12px; margin-top:10px; }
-  h2 { margin:0 0 10px; font-size:15px; color:var(--c); }
-  h2::before { content:"> "; color:var(--g); }
-  ol, ul { margin:0; padding-left:22px; }
-  li { margin-bottom:7px; }
-  li::marker { color:var(--c); }
-  b { color:#eaffef; }
-  .note { font-size:12px; color:var(--g2); }
-  a.l { color:var(--c); }
-  @media (prefers-reduced-motion: reduce) { h1::before,h1::after,.cur::after{animation:none} #rain{display:none} }
+:root{--g:#00ff41;--g2:#0fa832;--c:#00e5ff;--dim:#073d14;--card:rgba(0,12,3,.86)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+body{color:var(--g);font-family:"Share Tech Mono","Courier New",monospace;line-height:1.5;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;opacity:.25;width:100%;height:100%}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.2) 3px)}
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.brush{font-family:"Permanent Marker",cursive}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;text-shadow:0 0 10px var(--g)}
+.logo small{font-size:11px;letter-spacing:4px;color:var(--g2);display:block;font-family:"Share Tech Mono",monospace;text-shadow:none}
+.pill{display:flex;gap:12px;align-items:center;border:1px solid var(--g2);border-radius:30px;padding:6px 14px;font-size:12px;background:var(--card)}
+.on{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);display:inline-block;margin-right:6px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.term{border:1px solid var(--g2);background:var(--card);border-radius:10px;margin-bottom:14px;box-shadow:0 0 18px rgba(0,255,65,.15);overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid var(--dim);font-size:12px;color:var(--g2)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--g2);opacity:.75}
+.bar i:nth-child(2){background:#ffc400}.bar i:nth-child(3){background:#ff3d3d}
+.bar span{margin-left:8px}
+.pad{padding:14px}
+.hero{display:grid;grid-template-columns:1fr;align-items:center;text-align:center;position:relative}
+.hk{width:230px;max-width:70%;margin:6px auto 0;display:block;animation:fl 4s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.eyes{animation:ey 3.2s infinite}
+@keyframes ey{0%,92%,100%{opacity:1}94%{opacity:.2}96%{opacity:1}98%{opacity:.3}}
+.wb{font-size:15px;letter-spacing:6px;color:#d9ffe3}
+h1{margin:0;font-size:68px;line-height:1.05;color:var(--g);position:relative;display:inline-block;text-shadow:0 0 14px var(--g),0 0 36px rgba(0,255,65,.5);font-weight:400}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+h1::before{color:var(--c);transform:translate(3px,0);clip-path:inset(0 0 58% 0);animation:gl 2.7s infinite steps(1)}
+h1::after{color:#ff2a6d;transform:translate(-3px,0);clip-path:inset(55% 0 0 0);animation:gl 3.3s infinite steps(1) reverse}
+@keyframes gl{0%,85%,100%{opacity:0}87%{opacity:.9}91%{opacity:0}94%{opacity:.8}}
+.tag{letter-spacing:5px;font-size:12px;color:#d9ffe3;margin-top:6px}
+.tag::after{content:"";display:block;width:140px;height:3px;margin:8px auto 0;background:var(--g);box-shadow:0 0 10px var(--g);border-radius:3px;transform:skewX(-30deg)}
+.btn{display:block;text-align:center;text-decoration:none;color:#001a06;background:var(--g);font-weight:700;font-size:19px;letter-spacing:2px;padding:16px 10px;border-radius:6px;box-shadow:0 0 18px var(--g);transition:.15s;font-family:inherit}
+.btn:hover,.btn:active{background:#000;color:var(--g);outline:1px solid var(--g);box-shadow:0 0 30px var(--g)}
+.btn.sm{display:inline-block;font-size:14px;padding:11px 18px;letter-spacing:1px}
+.meta{text-align:center;font-size:12px;color:var(--g2);margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.st{border:1px solid var(--g2);background:var(--card);border-radius:10px;padding:12px;box-shadow:0 0 14px rgba(0,255,65,.12)}
+.st b{display:block;font-size:28px;color:#eaffef;text-shadow:0 0 8px var(--g);font-weight:400}
+.st span{font-size:12px;color:var(--g2);letter-spacing:1px}
+.st em{font-style:normal;font-size:11px;color:var(--c)}
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+.two .term{margin:0}
+#map{width:100%;aspect-ratio:360/142;display:block;background:radial-gradient(ellipse at center,rgba(0,255,65,.06),transparent 70%)}
+.ok{display:flex;justify-content:space-between;font-size:12px;padding:8px 14px;border-top:1px solid var(--dim)}
+.tl{min-height:150px;font-size:13px}
+.tl div::before{content:"[$] ";color:var(--c)}
+.tl .w{color:#eaffef}.tl .w::before{content:"[+] "}
+.cur::after{content:"█";animation:bl 1s steps(1) infinite;margin-left:2px}
+h2{margin:0 0 10px;font-size:15px;color:var(--c);font-weight:400;letter-spacing:1px}
+h2::before{content:"> ";color:var(--g)}
+ol,ul{margin:0;padding-left:22px}li{margin-bottom:7px}li::marker{color:var(--c)}
+b.w{color:#eaffef}
+.kb{display:flex;flex-direction:column;gap:6px;align-items:center;padding:12px;background:rgba(6,28,38,.9);border-radius:10px;border:1px solid #0e4a58}
+.kr{display:flex;gap:5px}
+.k{width:26px;height:34px;border-radius:7px;background:#102832;color:#b8f9ff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;transition:.08s}
+.k.on2{background:#00e5ff;color:#04151b;transform:scale(1.12);box-shadow:0 0 14px #00e5ff}
+.kbs{font-size:12px;color:#55f5ff;margin-bottom:6px;text-align:center}
+.ctl{display:flex;gap:6px;width:100%;margin-bottom:6px}
+.ctl span{flex:1;text-align:center;font-size:11px;padding:6px 0;border-radius:8px;border:2px solid}
+.note{font-size:12px;color:var(--g2)}
+a.l{color:var(--c)}
+footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--g2);border-top:1px solid var(--dim);padding-top:12px;margin-top:6px}
+footer .hs{letter-spacing:6px;color:var(--g)}
+@media(min-width:760px){
+ .hero{grid-template-columns:300px 1fr;text-align:left;padding:10px 24px}
+ .tag::after{margin-left:0}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .two{grid-template-columns:1.15fr 1fr}
+ h1{font-size:92px}
+ .hk{width:280px;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#rain{display:none}}
 </style>
 </head>
 <body>
 <canvas id="rain"></canvas>
 <div class="wrap">
 
-  <div class="term">
-    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">suiyan@terminal: ~</span></div>
-    <div class="body">
-      <h1 data-t="SUIYAN KEYBOARD">SUIYAN KEYBOARD</h1>
-      <div style="margin-top:10px;min-height:66px">
-        <div class="p" id="l1"></div>
-        <div class="p" id="l2"></div>
-        <div class="p cur" id="l3"></div>
-      </div>
-    </div>
-  </div>
+<div class="top">
+  <div class="logo brush">☠ HACKER PANEL<small>ACCESS • CONTROL • KEYBOARD</small></div>
+  <div class="pill"><span><i class="on"></i>Online</span><span id="clk">--:--:--</span><span id="dt"></span></div>
+</div>
 
-  <div class="term">
-    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">download.sh</span></div>
-    <div class="body">
-      <!-- APK ka link yahan badlo. Same folder mein ho to file ka naam, warna poora URL. -->
-      <a class="btn" href="SUIYAN_KEYBOARD_6.3.apk" download>[ ⬇ DOWNLOAD APK ]</a>
-      <div class="meta">v6.3.1 // ANDROID 7.0+ // STATUS: ONLINE</div>
-    </div>
+<div class="term hero">
+  <svg class="hk" viewBox="0 0 300 300" aria-label="hooded hacker">
+    <defs>
+      <filter id="gw"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="hg" cx="50%" cy="42%"><stop offset="0" stop-color="#00ff41" stop-opacity=".35"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="150" cy="130" r="145" fill="url(#hg)"/>
+    <g filter="url(#gw)" stroke="#00ff41" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M150 18C84 18 52 84 58 148C42 188 22 232 12 300H288C278 232 258 188 242 148C248 84 216 18 150 18Z" fill="#031a0a"/>
+      <path d="M150 66C112 66 96 106 101 148C106 184 126 206 150 206C174 206 194 184 199 148C204 106 188 66 150 66Z" fill="#000"/>
+    </g>
+    <g stroke="#00ff41" stroke-width="2" fill="none" opacity=".55">
+      <path d="M58 148C75 120 90 104 101 100"/><path d="M242 148C225 120 210 104 199 100"/><path d="M96 218C122 246 178 246 204 218"/>
+    </g>
+    <g class="eyes" stroke="#00ff41" stroke-width="5" stroke-linecap="round" filter="url(#gw)"><path d="M122 118l16 16M138 118l-16 16M162 118l16 16M178 118l-16 16"/></g>
+    <g filter="url(#gw)" stroke="#00ff41" fill="none"><path d="M116 160Q150 192 184 160" stroke-width="3"/><path d="M124 168v10M137 174v11M150 176v12M163 174v11M176 168v10" stroke-width="2"/></g>
+    <g filter="url(#gw)"><path d="M86 300L100 238H200L214 300Z" fill="#020d05" stroke="#00ff41" stroke-width="2.5"/><path d="M150 256l11 19h-22z" fill="#00ff41"/></g>
+  </svg>
+  <div>
+    <div class="wb">WELCOME TO</div>
+    <h1 class="brush" data-t="SuiYan">SuiYan</h1>
+    <div class="tag">STAY PRIVATE. STAY SAFE.</div>
+    <div style="margin-top:18px"><a id="dl" class="btn" href="SUIYAN_KEYBOARD_6.3.apk" download>[ ⬇ DOWNLOAD KEYBOARD ]</a>
+    <div class="meta">SUIYAN KEYBOARD v6.3.1 // ANDROID 7.0+ // FREE</div></div>
   </div>
+</div>
 
+<div class="stats">
+  <div class="st"><span>VISITORS</span><b id="s1">—</b><em>total page views</em></div>
+  <div class="st"><span>DOWNLOADS</span><b id="s2">—</b><em>apk downloads</em></div>
+  <div class="st"><span>TEXT STYLES</span><b>120</b><em>fonts + decorations</em></div>
+  <div class="st"><span>VERSION</span><b>6.3.1</b><em>latest build</em></div>
+</div>
+
+<div class="two">
   <div class="term">
-    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">install.log</span></div>
-    <div class="body">
-      <h2>INSTALL KAISE KAREIN</h2>
+    <div class="bar"><i></i><i></i><i></i><span>server_status.map</span></div>
+    <canvas id="map"></canvas>
+    <div class="ok"><span><i class="on"></i>All Systems Online</span><span>SECURE CONNECTION</span></div>
+  </div>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>live_terminal</span></div>
+    <div class="pad tl" id="tl"></div>
+  </div>
+</div>
+
+<div class="term" style="margin-top:14px">
+  <div class="bar"><i></i><i></i><i></i><span>keyboard_preview</span></div>
+  <div class="pad">
+    <div class="kb">
+      <div class="kbs" id="kbs">● LIVE INPUT</div>
+      <div class="ctl"><span style="color:#ffb300;border-color:#ffb300">Ⅱ PAUSE</span><span style="color:#00e676;border-color:#00e676">▶ RESUME</span><span style="color:#ff5252;border-color:#ff5252">■ STOP</span></div>
+      <div class="kr" id="r1"></div><div class="kr" id="r2"></div><div class="kr" id="r3"></div>
+    </div>
+    <p class="note" style="margin:10px 0 0">// 120 styles • TXT auto typer • live key glow • PAUSE / RESUME / STOP keyboard par hi</p>
+  </div>
+</div>
+
+<div class="two" style="margin-top:14px">
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>install.log</span></div>
+    <div class="pad"><h2>INSTALL KAISE KAREIN</h2>
       <ol>
-        <li>APK download karke kholo. Android <b>"Install unknown apps"</b> maange to <b>Allow</b> karo.</li>
-        <li>Play Protect warning aaye to <b>Install anyway</b> dabao (ye Play Store ka app nahi hai).</li>
-        <li>App kholo, <b>ENABLE KEYBOARD</b> dabao aur SUIYAN ko ON karo.</li>
-        <li><b>SELECT SUIYAN KEYBOARD</b> dabao aur use chuno.</li>
+        <li>APK download karke kholo. <b class="w">"Install unknown apps"</b> maange to <b class="w">Allow</b> karo.</li>
+        <li>Play Protect warning aaye to <b class="w">Install anyway</b> dabao.</li>
+        <li>App kholo, <b class="w">ENABLE KEYBOARD</b> dabao aur SUIYAN ON karo.</li>
+        <li><b class="w">SELECT SUIYAN KEYBOARD</b> dabao aur use chuno.</li>
       </ol>
     </div>
   </div>
-
   <div class="term">
-    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">features.txt</span></div>
-    <div class="body">
-      <h2>MODULES</h2>
-      <ul>
-        <li>120 fancy text styles</li>
-        <li>TXT auto typer (character / line mode)</li>
-        <li>Keyboard par hi PAUSE / RESUME / STOP</li>
-        <li>Optional auto-click point (Accessibility se)</li>
-      </ul>
+    <div class="bar"><i></i><i></i><i></i><span>contact.sh</span></div>
+    <div class="pad"><h2>CONTACT DEVELOPER</h2>
+      <p style="margin:0 0 6px">DEV &nbsp;: <b class="w">SuiYan 👑</b></p>
+      <p style="margin:0 0 6px">PROJECT: <b class="w">Hacker Panel Keyboard</b></p>
+      <p style="margin:0 0 14px">INSTA : <a class="l" href="https://www.instagram.com/_suiiyan">@_suiiyan</a></p>
+      <a class="btn sm" href="https://www.instagram.com/_suiiyan">[ OPEN INSTAGRAM ]</a>
     </div>
   </div>
+</div>
 
-  <p class="note">// App mein internet permission nahi hai. Auto-click tabhi chalta hai jab tum Accessibility mein khud ON karo. Sirf apni ya permission wali chats mein use karo.</p>
-  <p class="note">// dev: <a class="l" href="https://www.instagram.com/_suiiyan">@_suiiyan</a></p>
+<p class="note">// App mein internet permission nahi hai. Auto-click tabhi chalta hai jab tum Accessibility mein khud ON karo. Sirf apni ya permission wali chats mein use karo.</p>
+<footer><span>🛡 Secure Connection | v2.0.1</span><span class="hs">HACK THE SYSTEM</span><span>Made with <span style="color:#ff3d3d">♥</span> by SuiYan</span></footer>
 </div>
 
 <script>
-// Matrix rain
-(function(){
-  var c = document.getElementById('rain'), x = c.getContext('2d'), cols, drops;
-  var chars = "01アイウエオカキクケコサシスセソ{}[]<>/\\$#@".split("");
-  function size(){ c.width = innerWidth; c.height = innerHeight; cols = Math.floor(c.width/16); drops = Array(cols).fill(1); }
-  size(); addEventListener('resize', size);
-  setInterval(function(){
-    x.fillStyle = "rgba(0,0,0,.08)"; x.fillRect(0,0,c.width,c.height);
-    x.fillStyle = "#00ff41"; x.font = "15px monospace";
-    for (var i=0;i<drops.length;i++){
-      x.fillText(chars[Math.floor(Math.random()*chars.length)], i*16, drops[i]*16);
-      if (drops[i]*16 > c.height && Math.random() > .975) drops[i] = 0;
-      drops[i]++;
-    }
-  }, 55);
-})();
+var GH_USER="madhav0791", GH_REPO="Suiyan-keyboard", NS="suiyan-keyboard-"+GH_USER;
 
-// Typing lines
+// clock
+(function(){var c=document.getElementById('clk'),d=document.getElementById('dt');
+function t(){var n=new Date();c.textContent=n.toLocaleTimeString();d.textContent=n.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+t();setInterval(t,1000)})();
+
+// matrix rain
+(function(){var c=document.getElementById('rain'),x=c.getContext('2d'),dr,ch="01アイウエオカキクケコサシスセソ{}[]<>/$#@".split("");
+function sz(){c.width=innerWidth;c.height=innerHeight;dr=Array(Math.floor(c.width/16)).fill(1)}sz();addEventListener('resize',sz);
+setInterval(function(){x.fillStyle="rgba(0,0,0,.08)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#00ff41";x.font="15px monospace";
+for(var i=0;i<dr.length;i++){x.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,dr[i]*16);if(dr[i]*16>c.height&&Math.random()>.975)dr[i]=0;dr[i]++}},55)})();
+
+// world map (dot matrix + live arcs)
 (function(){
-  var lines = [["l1","initializing suiyan keyboard..."],["l2","120 styles loaded. auto-typer ready."],["l3","apk available. execute download."]];
-  var li = 0, ci = 0;
-  document.getElementById('l3').classList.remove('cur');
-  function tick(){
-    if (li >= lines.length) { document.getElementById('l3').classList.add('cur'); return; }
-    var el = document.getElementById(lines[li][0]), t = lines[li][1];
-    el.textContent = t.slice(0, ++ci);
-    if (ci >= t.length) { li++; ci = 0; setTimeout(tick, 350); } else setTimeout(tick, 32);
-  }
-  tick();
-})();
+var P=[
+[[-168,66],[-140,70],[-120,72],[-95,72],[-80,68],[-62,60],[-56,52],[-66,45],[-70,42],[-76,35],[-81,30],[-80,25],[-85,29],[-90,29],[-97,26],[-97,20],[-92,18],[-88,16],[-83,10],[-78,8],[-86,12],[-92,15],[-105,20],[-110,24],[-115,30],[-118,34],[-124,40],[-124,48],[-130,54],[-140,60],[-150,60],[-165,60]],
+[[-55,60],[-45,60],[-20,70],[-20,82],[-60,82],[-72,77],[-55,70]],
+[[-80,8],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-5],[-38,-15],[-41,-22],[-48,-26],[-58,-35],[-65,-42],[-68,-52],[-72,-54],[-74,-46],[-72,-30],[-70,-18],[-76,-14],[-81,-5],[-80,2]],
+[[-10,36],[-9,43],[-2,47],[-4,50],[4,52],[9,55],[11,58],[18,60],[22,66],[30,70],[45,68],[70,73],[100,77],[130,72],[160,69],[180,66],[180,62],[162,58],[156,51],[142,52],[138,46],[130,42],[126,38],[122,40],[121,31],[118,24],[110,20],[108,16],[106,10],[103,10],[100,14],[99,8],[104,1],[99,3],[94,16],[91,22],[87,21],[80,15],[77,8],[73,17],[70,22],[66,25],[57,25],[56,27],[50,30],[48,29],[52,24],[56,24],[59,22],[55,17],[45,13],[43,15],[39,21],[35,28],[34,31],[36,36],[30,36],[27,37],[26,40],[23,38],[22,36],[19,40],[12,44],[16,41],[15,38],[10,44],[3,43],[0,39],[-5,36]],
+[[-17,21],[-13,28],[-6,36],[10,37],[20,33],[32,31],[34,28],[38,20],[43,12],[51,12],[46,3],[40,-4],[40,-15],[35,-24],[32,-29],[27,-34],[19,-35],[15,-27],[12,-17],[13,-8],[9,-1],[9,4],[0,5],[-8,4],[-13,8],[-17,14]],
+[[113,-22],[122,-18],[131,-12],[137,-12],[142,-11],[146,-19],[153,-26],[151,-34],[145,-38],[138,-35],[131,-31],[116,-35],[114,-27]],
+[[-6,50],[2,51],[0,55],[-3,58],[-6,56]],
+[[130,32],[135,35],[140,41],[142,45],[141,38],[136,34]],
+[[95,5],[104,-2],[106,-6],[102,-4],[98,2]]
+];
+function inside(x,y,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+var dots=[];for(var la=82;la>=-56;la-=3)for(var lo=-170;lo<=180;lo+=3)for(var k=0;k<P.length;k++)if(inside(lo,la,P[k])){dots.push([lo,la]);break}
+var C=[[-74,41],[-118,34],[-47,-23],[0,51],[37,56],[3,6],[55,25],[77,29],[104,1],[140,36],[151,-34],[-100,50]];
+var A=[[0,3],[1,0],[3,4],[4,7],[7,9],[8,10],[2,5],[6,7],[3,6],[9,1],[11,0],[5,6]];
+var cv=document.getElementById('map'),cx=cv.getContext('2d'),W,H,d=1;
+function rs(){var r=cv.getBoundingClientRect();d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;W=cv.width;H=cv.height}rs();addEventListener('resize',rs);
+function pr(p){return [(p[0]+180)/360*W,(84-p[1])/142*H]}
+var t0=0;
+function draw(){t0+=.006;cx.clearRect(0,0,W,H);
+cx.fillStyle="rgba(0,255,65,.5)";for(var i=0;i<dots.length;i++){var q=pr(dots[i]);cx.fillRect(q[0],q[1],d*1.7,d*1.7)}
+cx.lineWidth=d;for(var a=0;a<A.length;a++){var p1=pr(C[A[a][0]]),p2=pr(C[A[a][1]]),mx=(p1[0]+p2[0])/2,my=Math.min(p1[1],p2[1])-H*.18;
+cx.strokeStyle="rgba(0,255,65,.35)";cx.beginPath();cx.moveTo(p1[0],p1[1]);cx.quadraticCurveTo(mx,my,p2[0],p2[1]);cx.stroke();
+var t=(t0+a*.17)%1,u=1-t,bx=u*u*p1[0]+2*u*t*mx+t*t*p2[0],by=u*u*p1[1]+2*u*t*my+t*t*p2[1];
+cx.fillStyle="#eaffef";cx.shadowColor="#00ff41";cx.shadowBlur=8*d;cx.beginPath();cx.arc(bx,by,d*2,0,6.3);cx.fill();cx.shadowBlur=0}
+for(var n=0;n<C.length;n++){var s=pr(C[n]),pu=(Math.sin(t0*8+n)+1)/2;cx.fillStyle="#00ff41";cx.shadowColor="#00ff41";cx.shadowBlur=12*d;cx.beginPath();cx.arc(s[0],s[1],d*(2.5+pu*1.5),0,6.3);cx.fill();cx.shadowBlur=0}
+requestAnimationFrame(draw)}
+draw()})();
+
+// live terminal
+(function(){var L=[["", "Initializing Hacker Panel..."],["","Loading Modules............ OK"],["","Connecting to Server........ OK"],["","Access Granted!"],["w","Welcome to SuiYan's keyboard lab !"]],el=document.getElementById('tl'),li=0,ci=0,row;
+function nx(){if(li>=L.length){row.classList.add('cur');return}
+if(ci===0){row=document.createElement('div');if(L[li][0])row.className=L[li][0];el.appendChild(row)}
+var t=L[li][1];row.textContent=t.slice(0,++ci);
+if(ci>=t.length){li++;ci=0;setTimeout(nx,380)}else setTimeout(nx,28)}
+nx()})();
+
+// keyboard preview with live key glow
+(function(){var rows=["qwertyuiop","asdfghjkl","zxcvbnm"],K={};
+rows.forEach(function(r,i){var e=document.getElementById('r'+(i+1));r.split("").forEach(function(c){var k=document.createElement('div');k.className='k';k.textContent=c;e.appendChild(k);K[c]=k})});
+var W="suiyan keyboard hacker panel ",i=0,out="",last=null,s=document.getElementById('kbs');
+setInterval(function(){if(last)last.classList.remove('on2');var c=W[i%W.length];i++;out=(out+c).slice(-18);
+if(K[c]){K[c].classList.add('on2');last=K[c]}s.textContent="● LIVE INPUT // "+(c===" "?"SPACE":c.toUpperCase())+"   ["+out+"]"},170)})();
+
+// stats: visitors (free counter) + downloads (GitHub releases, fallback to button-click counter)
+function fmt(n){return Number(n).toLocaleString('en-IN')}
+function setN(id,n){var e=document.getElementById(id),to=+n,v=0,st=Math.max(1,Math.ceil(to/40));if(!to){e.textContent="0";return}
+var iv=setInterval(function(){v=Math.min(to,v+st);e.textContent=fmt(v);if(v>=to)clearInterval(iv)},25)}
+function cnt(key,up){return fetch("https://api.counterapi.dev/v1/"+NS+"/"+key+(up?"/up":"")).then(function(r){return r.json()}).then(function(j){return j.count})}
+var seen=sessionStorage.getItem("seen");sessionStorage.setItem("seen","1");
+cnt("visits",!seen).then(function(n){setN("s1",n||0)}).catch(function(){});
+var clicks=null;cnt("downloads",false).then(function(n){clicks=n||0;if(!rel)setN("s2",clicks)}).catch(function(){});
+var rel=false;
+fetch("https://api.github.com/repos/"+GH_USER+"/"+GH_REPO+"/releases").then(function(r){return r.json()}).then(function(rs){
+ if(!Array.isArray(rs)||!rs.length)return;var tot=0,url=null;
+ rs.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name)){tot+=a.download_count;if(!url)url=a.browser_download_url}})});
+ if(url){rel=true;document.getElementById('dl').href=url;setN("s2",tot)}}).catch(function(){});
+document.getElementById('dl').addEventListener('click',function(){if(!rel)cnt("downloads",true).catch(function(){})});
 </script>
 </body>
 </html>
